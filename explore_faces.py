@@ -13,9 +13,9 @@ results/eda_summary.json.
 import json
 import os
 
+import matplotlib
 import numpy as np
 import pandas as pd
-import matplotlib
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -99,7 +99,7 @@ def image_properties(labels):
     largest = max(max(s) for s in sizes)
 
     print()
-    print('=== image properties on a random sample of %d files ===' % SAMPLE_SIZE)
+    print(f'=== image properties on a random sample of {SAMPLE_SIZE} files ===')
     print('most common sizes:')
     print(pd.Series(sizes).value_counts().head())
     print()

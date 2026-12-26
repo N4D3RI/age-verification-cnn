@@ -62,7 +62,7 @@ The error is not evenly distributed either. Over 60s are 6.9% of the dataset and
 | Mean / median | 31.2 / 29 |
 | Quartiles | 20 and 41 |
 
-![Age distribution](figures/age_distribution.png)
+![Age distribution](../figures/age_distribution.png)
 
 | Age bucket | Share |
 | --- | --- |
@@ -82,7 +82,6 @@ The histogram spikes at round ages like 25, 30, 45 and 50, which means the label
 
 Image quality is inconsistent. Every photo is RGB, but in a random sample of 500 the smallest side is 57 pixels and the largest is 3,008, and the most common size appears 4 times out of 500. Some shots are tight crops, some are black and white, some are rotated, and some are wide frames where the face is a small part of the picture.
 
-![Sample faces across the age range](figures/sample_faces.png)
 
 ## The model
 
@@ -123,7 +122,7 @@ The validation generator gets `rescale` and `validation_split` and nothing else,
 | `train_age_model.py` | Loads the data, builds ResNet50, trains 20 epochs, saves the model |
 | `results/results.json` | Run configuration and headline metrics |
 | `results/training_log.txt` | Full 20 epoch output |
-| `figures/` | Age distribution and the sample face grid |
+| `figures/` | Age distribution |
 
 ## What I would do next
 

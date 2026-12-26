@@ -13,21 +13,15 @@ Set FACES_PATH to point somewhere other than /datasets/faces/.
 import os
 
 import pandas as pd
-
-import tensorflow as tf
-
-from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.applications.resnet import ResNet50
+from tensorflow.keras.layers import Dense, GlobalAveragePooling2D
 from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import GlobalAveragePooling2D, Dense, Dropout, Flatten
 from tensorflow.keras.optimizers import Adam
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
 
 def load_train(path):
-
-    """
-    It loads the train part of dataset from path
-    """
+    """Yield augmented training batches from the 75 percent split."""
 
     labels = pd.read_csv(path + 'labels.csv')
 
@@ -53,10 +47,7 @@ def load_train(path):
 
 
 def load_test(path):
-
-    """
-    It loads the validation/test part of dataset from path
-    """
+    """Yield unaugmented validation batches from the matching 25 percent split."""
 
     labels = pd.read_csv(path + 'labels.csv')
 
@@ -80,15 +71,12 @@ def load_test(path):
     return test_gen_flow
 
 
-def create_model(input_shape):
-
-    """
-    It defines the model
-    """
+def create_model(input_shape, weights='imagenet'):
+    """Build ResNet50 with a single regression output. Pass weights=None to skip the download."""
 
     backbone = ResNet50(
         input_shape=input_shape,
-        weights='imagenet',
+        weights=weights,
         include_top=False,
     )
 
@@ -109,9 +97,7 @@ def create_model(input_shape):
 def train_model(model, train_data, test_data, batch_size=None, epochs=20,
                 steps_per_epoch=None, validation_steps=None):
 
-    """
-    Trains the model given the parameters
-    """
+    """Fit the model and return it."""
 
     if steps_per_epoch is None:
         steps_per_epoch = len(train_data)

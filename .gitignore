@@ -6,3 +6,4 @@ raw.json
 models/
 *.keras
 *.h5
+figures/sample_faces.png
