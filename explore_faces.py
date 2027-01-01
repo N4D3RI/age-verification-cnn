@@ -21,7 +21,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from PIL import Image
 
-DATA_PATH = os.environ.get('FACES_PATH', '/datasets/faces/')
+DATA_PATH = os.environ.get('FACES_PATH', 'data/faces/')
 LABELS_PATH = DATA_PATH + 'labels.csv'
 IMAGES_PATH = DATA_PATH + 'final_files/'
 

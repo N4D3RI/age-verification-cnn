@@ -25,7 +25,7 @@ A ResNet50 pretrained on ImageNet, fine tuned on 7,591 labeled faces, with a sin
 | Final epoch | 7.65 years |
 | Training faces | 3.18 years |
 
-The gap between training faces and new ones is overfitting. Early stopping would keep the epoch 17 version, and it is the first thing I would add.
+The gap between training faces and new ones is overfitting. The script now uses early stopping and keeps the best epoch, so the saved model is the epoch 17 version, not the final one. The numbers above are from the run before I added it.
 
 ## Run it
 
@@ -47,4 +47,4 @@ Only 6.9 percent of the photos show people over 60, so one average hides weaker 
 
 **Stack:** TensorFlow, Keras
 
-**Data:** ChaLearn Looking at People, under its own terms and not included here. Code is [MIT](LICENSE).
+**Data:** [ChaLearn Looking at People APPA-REAL](https://chalearnlap.cvc.uab.cat/dataset/26/description/), under its own terms and not included here. The scripts expect a folder with labels.csv (file_name, real_age) and the images in final_files/. Code is [MIT](LICENSE).

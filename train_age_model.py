@@ -7,13 +7,15 @@ through ResNet50 for 20 epochs is not a CPU job.
 
     python train_age_model.py
 
-Set FACES_PATH to point somewhere other than /datasets/faces/.
+Set FACES_PATH to the folder that holds labels.csv and final_files/
+(default: data/faces/).
 """
 
 import os
 
 import pandas as pd
 from tensorflow.keras.applications.resnet import ResNet50
+from tensorflow.keras.callbacks import EarlyStopping
 from tensorflow.keras.layers import Dense, GlobalAveragePooling2D
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.optimizers import Adam
@@ -105,6 +107,12 @@ def train_model(model, train_data, test_data, batch_size=None, epochs=20,
     if validation_steps is None:
         validation_steps = len(test_data)
 
+    # Stop once validation error stops improving and keep the best epoch,
+    # so the saved model is the best one rather than the last one.
+    early_stop = EarlyStopping(
+        monitor='val_mae', mode='min', patience=3, restore_best_weights=True
+    )
+
     model.fit(
         train_data,
         validation_data=test_data,
@@ -112,6 +120,7 @@ def train_model(model, train_data, test_data, batch_size=None, epochs=20,
         epochs=epochs,
         steps_per_epoch=steps_per_epoch,
         validation_steps=validation_steps,
+        callbacks=[early_stop],
         verbose=2,
     )
 
@@ -120,7 +129,7 @@ def train_model(model, train_data, test_data, batch_size=None, epochs=20,
 
 if __name__ == '__main__':
 
-    PATH = os.environ.get('FACES_PATH', '/datasets/faces/')
+    PATH = os.environ.get('FACES_PATH', 'data/faces/')
 
     train_data = load_train(PATH)
     test_data = load_test(PATH)
